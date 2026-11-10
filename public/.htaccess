@@ -1,0 +1,91 @@
+# gadzama.com: Apache rules for the static Next.js export.
+# Copied verbatim into out/ by `next build` (it lives in public/).
+
+Options -Indexes
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+
+# ---------------------------------------------------------------------------
+# Privacy and hardening: never serve data, logs, backups, sources or dotfiles.
+# ---------------------------------------------------------------------------
+<IfModule mod_authz_core.c>
+  <FilesMatch "(?i)\.(csv|log|sql|sqlite|db|bak|backup|old|orig|save|swp|tmp|tgz|gz|tar|zip|7z|rar|ini|env|conf|cfg|yml|yaml|lock|md|sh|ps1|ts|tsx|map)$">
+    Require all denied
+  </FilesMatch>
+  <FilesMatch "^(package(-lock)?\.json|composer\.(json|lock)|tsconfig\.json|next\.config\.[cm]?[jt]s)$">
+    Require all denied
+  </FilesMatch>
+  # Dotfiles (.htaccess, .env, .git, .user.ini ...), except .well-known for TLS.
+  <FilesMatch "^\.">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Block dot-directories anywhere in the path (/.git/, /.svn/ ...),
+  # but keep /.well-known/ open for Let's Encrypt and security.txt.
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule (^|/)\. - [F,L]
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Security headers.
+# ---------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Compression.
+# ---------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml text/csv
+  AddOutputFilterByType DEFLATE application/javascript text/javascript application/json
+  AddOutputFilterByType DEFLATE application/xml application/rss+xml application/manifest+json
+  AddOutputFilterByType DEFLATE image/svg+xml image/x-icon application/vnd.ms-fontobject font/ttf font/otf
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/avif .avif
+  AddType font/woff2 .woff2
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Caching.
+#  - /_next/static/ and /images/opt/ have content-hashed file names: 1 year.
+#  - Other images and fonts: 30 days.
+#  - HTML and the RSC .txt payloads: always revalidate so deploys show at once.
+# ---------------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/avif "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/(_next/static|images/opt)/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <ElseIf "%{REQUEST_URI} =~ m#\.(webp|avif|jpe?g|png|svg|ico|woff2?)$#">
+    Header set Cache-Control "public, max-age=2592000"
+  </ElseIf>
+  <ElseIf "%{REQUEST_URI} =~ m#(/|\.html|\.txt)$#">
+    Header set Cache-Control "no-cache"
+  </ElseIf>
+</IfModule>
