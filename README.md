@@ -1,31 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# gadzama.com
 
-## Getting Started
+Official site of Chief Joe-Kyari Gadzama, OFR, SAN. Next.js static export
+(`output: "export"`) served by Apache on DirectAdmin (`gadzamac`,
+`~/domains/gadzama.com/public_html`).
 
-First, run the development server:
+## Build
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run build      # runs `npm run images` first, then `next build --webpack` -> out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `npm run images` (scripts/optimize-images.mjs) converts `assets/images/**`
+  into hashed WebP variants in `public/images/opt/` plus
+  `src/content/image-manifest.json`. Both are generated (gitignored). Render
+  images with `src/components/Img.tsx`, passing the original path
+  (e.g. `/images/gallery/g1-blue-suit.jpg`).
+- Theme: light/dark tokens live in `src/app/globals.css`; the pre-paint script
+  is in `src/app/layout.tsx`. Use `text-accent-deep` for gold text (AA on every
+  surface) and `text-accent` only on navy panels or for decoration.
+- Socials: accounts are in `src/content/site.ts`. Add Instagram post URLs to
+  `instagramPostUrls` to show post embeds on `/socials`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Server-side files
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `public/newsletter.php` and `public/contact.php` (the `api/` copies only
+  delegate to them). Subscribers are stored outside the web root in
+  `~/gadzama-private/subscribers.csv`.
+- `public/.htaccess` (caching, compression, deny rules, security headers).
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
+Diff `out/` against the live folder, back up `public_html`, ship `out/` as one
+tarball, verify its sha256 on the server, extract to a staging folder and copy
+over `public_html` (never delete server-only files such as old images,
+`downloads/` or `cgi-bin/`).
