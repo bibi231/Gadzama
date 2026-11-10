@@ -1,6 +1,7 @@
 import Link from "next/link";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import Img from "@/components/Img";
+import { galleryPhotoCount } from "@/content/gallery";
 
 const HERO_BG = "/images/hero-bokeh.jpg";
 const HERO_DESKTOP = "/images/chief-hero-cut.png";
@@ -388,7 +389,7 @@ export default function HomePage() {
                 </h2>
               </div>
               <Link href="/gallery" className="arrow-link mt-4 md:mt-0 font-semibold">
-                Explore Full Gallery (13 Photos) <span aria-hidden>→</span>
+                Explore Full Gallery ({galleryPhotoCount} Photos) <span aria-hidden>→</span>
               </Link>
             </div>
           </RevealOnScroll>
@@ -414,10 +415,10 @@ export default function HomePage() {
                 badge: "Jurisprudence",
               },
               {
-                src: "/images/gallery/g1-blue-suit.jpg",
-                title: "Distinguished Statesman",
-                subtitle: "Senior Advocate & Arbitrator",
-                badge: "Counsel",
+                src: "/images/gallery/g4-casual.jpg",
+                title: "Beyond the Bar",
+                subtitle: "A candid portrait",
+                badge: "Personal",
               },
             ].map((item, idx) => (
               <RevealOnScroll key={item.src} delay={idx * 90}>
