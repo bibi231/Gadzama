@@ -56,16 +56,16 @@ export default function VitalLinksPage() {
                   id={`vital-link-${link.name.toLowerCase().replace(/[\s-]+/g, '-')}`}
                 >
                   <div className="card card-accent-top h-full flex flex-col items-start min-h-[220px]">
-                    <div className="text-accent mb-4 group-hover:scale-110 transition-transform">
+                    <div className="text-accent-deep mb-4 group-hover:scale-110 transition-transform" aria-hidden>
                       <LinkIcon icon={link.icon} />
                     </div>
-                    <h3 className="text-xl font-display font-bold text-accent mb-2">
+                    <h3 className="text-xl font-display font-bold text-accent-deep mb-2">
                       {link.name}
                     </h3>
                     <p className="text-text-muted text-sm leading-relaxed flex-1">
                       {link.description}
                     </p>
-                    <p className="text-accent font-semibold text-sm tracking-wider uppercase mt-4 group-hover:underline">
+                    <p className="text-accent-deep font-semibold text-sm tracking-wider uppercase mt-4 group-hover:underline">
                       Visit →
                     </p>
                   </div>

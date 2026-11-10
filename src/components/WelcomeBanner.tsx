@@ -4,20 +4,38 @@ import { useEffect, useState } from "react";
 import NewsletterSignup from "@/components/NewsletterSignup";
 
 const KEY = "gadzama_welcome_seen";
+const CONSENT_KEY = "gadzama_cookie_consent";
 
 export default function WelcomeBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     let seen = false;
+    let consentPending = false;
     try {
       seen = !!localStorage.getItem(KEY);
+      consentPending = !localStorage.getItem(CONSENT_KEY);
     } catch {
       /* ignore */
     }
     if (seen) return;
-    const t = setTimeout(() => setVisible(true), 1800);
-    return () => clearTimeout(t);
+
+    // Never stack on top of the cookie banner (they collide on phones): wait
+    // until the visitor has answered it, then show the welcome card.
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const show = (delay: number) => {
+      t = setTimeout(() => setVisible(true), delay);
+    };
+    const onDecided = () => show(1200);
+    if (consentPending) {
+      window.addEventListener("gadzama:consent-decided", onDecided, { once: true });
+    } else {
+      show(1800);
+    }
+    return () => {
+      if (t) clearTimeout(t);
+      window.removeEventListener("gadzama:consent-decided", onDecided);
+    };
   }, []);
 
   const dismiss = () => {

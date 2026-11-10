@@ -15,11 +15,13 @@ export default function CasesList() {
         {caseCategories.map((cat) => (
           <button
             key={cat}
+            type="button"
+            aria-pressed={active === cat}
             onClick={() => setActive(cat)}
             className={`px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] border transition-all duration-300 ${
               active === cat
                 ? "bg-accent text-navy border-accent"
-                : "bg-transparent text-text-muted border-hairline hover:border-accent hover:text-accent"
+                : "bg-transparent text-text-muted border-hairline hover:border-accent hover:text-accent-deep"
             }`}
           >
             {cat}

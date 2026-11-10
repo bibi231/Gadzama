@@ -27,6 +27,12 @@ ErrorDocument 404 /404.html
   # but keep /.well-known/ open for Let's Encrypt and security.txt.
   RewriteCond %{REQUEST_URI} !^/\.well-known/
   RewriteRule (^|/)\. - [F,L]
+
+  # Next 16 static export: the client router prefetches segment payloads as
+  # __next.<a>.<b>.__PAGE__.txt but the export writes __next.<a>/<b>/__PAGE__.txt.
+  # Map one dot to a slash per pass (Apache re-runs the rules after a rewrite).
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.*/)?(__next\.[^./]+(?:/[^./]+)*)\.([^/]+\.txt)$ $1$2/$3 [L]
 </IfModule>
 
 # ---------------------------------------------------------------------------

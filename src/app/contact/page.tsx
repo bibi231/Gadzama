@@ -5,6 +5,7 @@ import PageHeader from "@/components/PageHeader";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import SocialIcon from "@/components/SocialIcon";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import ConsentEmbed from "@/components/ConsentEmbed";
 import { contact, socials } from "@/content/site";
 
 const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -16,7 +17,7 @@ const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(
 const telHref = `tel:${contact.phone.replace(/[^\d+]/g, "")}`;
 
 export default function ContactPage() {
-  const [formState, setFormState] = useState({ name: "", email: "", message: "" });
+  const [formState, setFormState] = useState({ name: "", email: "", message: "", website: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -32,7 +33,7 @@ export default function ContactPage() {
       });
       if (res.ok) {
         setStatus("ok");
-        setFormState({ name: "", email: "", message: "" });
+        setFormState({ name: "", email: "", message: "", website: "" });
       } else {
         const data = await res.json().catch(() => ({}));
         setError(data.error || "Could not send your message.");
@@ -121,13 +122,13 @@ export default function ContactPage() {
 
                                 <div className="p-5">
                   <p className="eyebrow mb-4">Connect</p>
-                  <div className="flex gap-3">
+                  <div className="flex flex-wrap gap-3">
                     {socials.map((s) =>
                       s.pending ? (
                         <span
                           key={s.platform}
                           title={`${s.platform}, coming soon`}
-                          className="w-11 h-11 flex items-center justify-center border border-hairline text-text-muted/50 rounded-full cursor-default"
+                          className="w-11 h-11 flex items-center justify-center border border-hairline text-text-muted rounded-full cursor-default opacity-60"
                         >
                           <SocialIcon icon={s.icon} />
                         </span>
@@ -153,7 +154,7 @@ export default function ContactPage() {
                   </div>
                   <div className="relative z-10">
                     <p className="eyebrow mb-2">Newsletter</p>
-                    <p className="text-white/60 text-sm mb-4 max-w-md">
+                    <p className="text-on-dark-muted text-sm mb-4 max-w-md">
                       Subscribe for occasional updates on Chief Gadzama&apos;s work
                       in arbitration, ADR and the profession.
                     </p>
@@ -172,18 +173,30 @@ export default function ContactPage() {
                 </p>
 
                 {status === "ok" && (
-                  <div className="mb-4 p-3 bg-accent/10 border border-accent/30 text-accent-deep text-sm">
+                  <div role="status" className="mb-4 p-3 bg-success-bg border border-success-border text-accent-deep text-sm">
                     Thank you, your message has been sent. We will be in touch
                     shortly.
                   </div>
                 )}
                 {status === "error" && (
-                  <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-sm">
+                  <div role="alert" className="mb-4 p-3 bg-danger-bg border border-danger-border text-danger-text text-sm">
                     {error} You can also email us directly at {contact.email}.
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} className="space-y-5 relative">
+                  <div aria-hidden className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                    <label>
+                      Leave this field empty
+                      <input
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={formState.website}
+                        onChange={(e) => setFormState({ ...formState, website: e.target.value })}
+                      />
+                    </label>
+                  </div>
                   <div>
                     <label htmlFor="contact-name" className="eyebrow block mb-2">
                       Name
@@ -192,6 +205,8 @@ export default function ContactPage() {
                       type="text"
                       id="contact-name"
                       className="form-input"
+                      autoComplete="name"
+                      maxLength={120}
                       value={formState.name}
                       onChange={(e) =>
                         setFormState({ ...formState, name: e.target.value })
@@ -208,6 +223,8 @@ export default function ContactPage() {
                       type="email"
                       id="contact-email"
                       className="form-input"
+                      autoComplete="email"
+                      maxLength={254}
                       value={formState.email}
                       onChange={(e) =>
                         setFormState({ ...formState, email: e.target.value })
@@ -223,6 +240,7 @@ export default function ContactPage() {
                     <textarea
                       id="contact-message"
                       className="form-input min-h-[140px] resize-y"
+                      maxLength={5000}
                       value={formState.message}
                       onChange={(e) =>
                         setFormState({ ...formState, message: e.target.value })
@@ -246,18 +264,29 @@ export default function ContactPage() {
         </div>
       </section>
 
-            <section className="bg-surface">
-        <div className="w-full h-[360px] border-t border-hairline">
-          <iframe
-            title="J-K Gadzama Court location"
-            src={mapEmbed}
-            width="100%"
-            height="100%"
-            style={{ border: 0 }}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
+      <section className="bg-surface border-t border-hairline py-12 md:py-16">
+        <div className="section-container">
+          <ConsentEmbed
+            network="Google Maps"
+            icon="map"
+            title="J-K Gadzama Court, Garki II, Abuja"
+            profileUrl={mapsLink}
+            profileLabel="Open in Google Maps"
+            blurb={contact.address.full}
+            minHeight={380}
+            loadLabel="Show map"
+          >
+            <iframe
+              title="J-K Gadzama Court location"
+              src={mapEmbed}
+              width="100%"
+              height="380"
+              className="w-full h-[380px] border-0 rounded"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </ConsentEmbed>
         </div>
       </section>
     </>

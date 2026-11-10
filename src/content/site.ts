@@ -54,7 +54,17 @@ export const contact = {
   mapCoords: { lat: 9.0445, lng: 7.4935 },
 };
 
-export const socials = [
+// Chief Gadzama's own accounts, as linked across this site. Do not add handles
+// that have not been confirmed by the office. The /socials page embeds these.
+export type Social = {
+  platform: string;
+  handle: string;
+  url: string;
+  icon: "linkedin" | "twitter" | "facebook" | "instagram" | "youtube";
+  pending: boolean;
+};
+
+export const socials: Social[] = [
   {
     platform: "LinkedIn",
     handle: "Joe-Kyari Gadzama, SAN",
@@ -71,8 +81,8 @@ export const socials = [
   },
   {
     platform: "Facebook",
-    handle: "Joe-Kyari Gadzama",
-    url: "https://www.facebook.com/100069224223475/",
+    handle: "Joe-Kyari Gadzama SAN",
+    url: "https://www.facebook.com/people/Joe-Kyari-Gadzama-SAN/100069224223475/",
     icon: "facebook",
     pending: false,
   },
@@ -137,5 +147,13 @@ export const navigation = [
       { label: "Papers", href: "/publications/papers" },
     ],
   },
+  { label: "Socials", href: "/socials" },
   { label: "Contact", href: "/contact", isButton: true },
 ];
+
+/**
+ * Instagram has no official profile feed embed, only per-post embeds. Paste
+ * full post URLs here (e.g. "https://www.instagram.com/p/XXXXXXXX/") to show
+ * them on /socials; while the list is empty the card links to the profile.
+ */
+export const instagramPostUrls: string[] = [];

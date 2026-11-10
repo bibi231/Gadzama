@@ -14,6 +14,7 @@ export default function NewsletterSignup({
   compact = false,
 }: Props) {
   const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState(""); // honeypot, hidden from people
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -27,7 +28,7 @@ export default function NewsletterSignup({
       const res = await fetch("/newsletter.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, source }),
+        body: JSON.stringify({ email, source, website }),
       });
       if (res.ok) {
         setStatus("ok");
@@ -45,7 +46,7 @@ export default function NewsletterSignup({
 
   if (status === "ok") {
     return (
-      <p className={`text-sm ${dark ? "text-accent" : "text-accent-deep"}`}>
+      <p role="status" className="text-sm text-accent-deep">
         Thank you for subscribing. You will hear from us soon.
       </p>
     );
@@ -53,6 +54,18 @@ export default function NewsletterSignup({
 
   return (
     <form onSubmit={submit} className={compact ? "space-y-2" : "space-y-3"}>
+      <div aria-hidden className="absolute -left-[9999px] w-px h-px overflow-hidden">
+        <label>
+          Leave this field empty
+          <input
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+          />
+        </label>
+      </div>
       <div className="flex flex-col sm:flex-row gap-3">
         <input
           type="email"
@@ -61,11 +74,8 @@ export default function NewsletterSignup({
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Your email address"
           aria-label="Email address"
-          className={`form-input flex-1 ${
-            dark
-              ? "!bg-white/10 !border-white/20 !text-white placeholder:!text-white/50"
-              : ""
-          }`}
+          autoComplete="email"
+          className={`form-input flex-1 min-w-0 ${dark ? "form-input-on-dark" : ""}`}
         />
         <button
           type="submit"
@@ -76,11 +86,11 @@ export default function NewsletterSignup({
         </button>
       </div>
       {status === "error" && (
-        <p className={`text-xs ${dark ? "text-red-300" : "text-red-600"}`}>
+        <p role="alert" className={`text-xs ${dark ? "text-red-300" : "text-danger-text"}`}>
           {error}
         </p>
       )}
-      <p className={`text-xs ${dark ? "text-white/45" : "text-text-muted"}`}>
+      <p className={`text-xs ${dark ? "text-on-dark-subtle" : "text-text-muted"}`}>
         Occasional updates on arbitration, ADR, and Chief Gadzama&apos;s work. No spam.
       </p>
     </form>

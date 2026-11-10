@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Img from "@/components/Img";
 import PageHeader from "@/components/PageHeader";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import {
@@ -84,7 +84,7 @@ export default function PublicationsPage() {
                         <a
                           href={pub.downloadUrl}
                           download
-                          className="text-accent font-semibold text-sm tracking-wider uppercase hover:underline"
+                          className="text-accent-deep font-semibold text-sm tracking-wider uppercase hover:underline"
                         >
                           Download PDF ↓
                         </a>
@@ -94,7 +94,7 @@ export default function PublicationsPage() {
                           href={pub.externalUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-accent font-semibold text-sm tracking-wider uppercase hover:underline"
+                          className="text-accent-deep font-semibold text-sm tracking-wider uppercase hover:underline"
                         >
                           View →
                         </a>
@@ -124,11 +124,10 @@ export default function PublicationsPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-5 order-2 lg:order-1">
                 <div className="relative aspect-[4/3] rounded overflow-hidden shadow-xl border border-accent/20 bg-surface2 group">
-                  <Image
+                  <Img
                     src="/images/gallery/g3-bookshelf.jpg"
                     alt="Chief Gadzama in chambers library"
                     fill
-                    unoptimized
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
@@ -182,7 +181,7 @@ export default function PublicationsPage() {
                         {l.label} ↗
                       </a>
                     ) : (
-                      <Link key={l.label} href={l.url} className="btn-outline !text-text !border-hairline hover:!border-accent hover:!text-accent-deep">
+                      <Link key={l.label} href={l.url} className="btn-outline btn-outline-ink">
                         {l.label} →
                       </Link>
                     )
@@ -201,7 +200,7 @@ export default function PublicationsPage() {
                   <h2 className="text-2xl sm:text-3xl text-nav-text mb-4">
                     {llpNewsletter.heading}
                   </h2>
-                  <p className="text-white/60 leading-relaxed mb-8">
+                  <p className="text-on-dark-muted leading-relaxed mb-8">
                     {llpNewsletter.body}
                   </p>
                   <a

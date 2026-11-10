@@ -1,6 +1,10 @@
 import Link from "next/link";
-import Image from "next/image";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import Img from "@/components/Img";
+
+const HERO_BG = "/images/hero-bokeh.jpg";
+const HERO_DESKTOP = "/images/chief-hero-cut.png";
+const HERO_MOBILE = "/images/chief-hero-cut-mobile.png";
 
 const marqueeItems = [
   "Called to the Bar 1986",
@@ -45,16 +49,21 @@ const authorityAreas = [
 export default function HomePage() {
   return (
     <>
+      {/* The full-bleed hero backdrop below is the LCP element. Its
+          fetchPriority="high" makes React emit the matching
+          <link rel="preload" as="image" imagesrcset> in <head>; nothing else
+          on the site is preloaded. */}
       <section
         id="hero"
         className="relative bg-hero-bg overflow-hidden grain"
       >
         <div className="absolute inset-0" aria-hidden>
-          <Image
-            src="/images/hero-bokeh.webp"
+          <Img
+            src={HERO_BG}
             alt=""
             fill
             priority
+            fetchPriority="high"
             sizes="100vw"
             className="object-cover"
           />
@@ -64,11 +73,12 @@ export default function HomePage() {
         </div>
 
         <div className="xl:hidden pointer-events-none absolute inset-x-0 top-0 bottom-0 z-[1]" aria-hidden>
-          <Image
-            src="/images/chief-hero-cut-mobile.webp"
+          <Img
+            src={HERO_MOBILE}
             alt=""
             fill
             priority
+            skipWhen="(min-width: 1280px)"
             sizes="100vw"
             className="object-contain object-top scale-[1.12] sm:scale-[0.92] md:scale-[0.82] origin-top [object-position:center_top] drop-shadow-[0_18px_30px_rgba(0,0,0,0.5)]"
           />
@@ -82,12 +92,13 @@ export default function HomePage() {
                 className="absolute inset-0 [background:radial-gradient(55%_46%_at_60%_80%,rgba(0,0,0,0.5),transparent_72%)]"
                 aria-hidden
               />
-              <Image
-                src="/images/chief-hero-cut.webp"
+              <Img
+                src={HERO_DESKTOP}
                 alt="Chief Joe-Kyari Gadzama, OFR, SAN"
                 fill
                 priority
-                sizes="52vw"
+                skipWhen="(max-width: 1279.98px)"
+                sizes="(min-width: 1280px) 60vw, 1px"
                 className="object-contain object-bottom scale-[1.3] origin-bottom drop-shadow-[34px_20px_46px_rgba(0,0,0,0.62)] [object-position:center_bottom]"
               />
             </div>
@@ -114,7 +125,7 @@ export default function HomePage() {
                 OFR, SAN, Life Bencher, FCIArb, C.Arb.
               </p>
 
-              <p className="text-white/85 leading-relaxed max-w-xl mb-8 xl:mb-10 font-medium text-sm sm:text-base">
+              <p className="text-on-dark/85 leading-relaxed max-w-xl mb-8 xl:mb-10 font-medium text-sm sm:text-base">
                 Founding Principal Partner of J-K Gadzama LLP. Four decades at
                 the Nigerian Bar, resolving complex commercial disputes through
                 arbitration, mediation and advocacy of the highest order.
@@ -144,9 +155,7 @@ export default function HomePage() {
               className="flex items-center shrink-0 text-accent/90 text-[11px] font-semibold uppercase tracking-[0.22em] px-8"
             >
               {item}
-              <span className="ml-16 text-accent/40" aria-hidden>
-                ✦
-              </span>
+              <span className="diamond ml-16 text-accent/50" aria-hidden />
             </span>
           ))}
         </div>
@@ -159,12 +168,12 @@ export default function HomePage() {
               <RevealOnScroll>
                 <p className="eyebrow eyebrow-line mb-6 font-bold">The Practitioner</p>
                 <p
-                  className="font-display font-bold leading-none text-navy select-none"
+                  className="font-display font-bold leading-none text-text select-none"
                   style={{ fontSize: "clamp(72px, 10vw, 132px)" }}
                 >
                   40<span className="text-accent-deep">+</span>
                 </p>
-                <p className="text-navy font-semibold text-base mt-3 tracking-wide">
+                <p className="text-text font-semibold text-base mt-3 tracking-wide">
                   years at the Nigerian Bar
                 </p>
 
@@ -173,7 +182,7 @@ export default function HomePage() {
                     <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-deep">
                       Called to Bar
                     </p>
-                    <p className="font-display text-lg text-navy font-bold mt-1">
+                    <p className="font-display text-lg text-text font-bold mt-1">
                       1986
                     </p>
                   </div>
@@ -181,7 +190,7 @@ export default function HomePage() {
                     <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-deep">
                       SAN Elevation
                     </p>
-                    <p className="font-display text-lg text-navy font-bold mt-1">
+                    <p className="font-display text-lg text-text font-bold mt-1">
                       1998
                     </p>
                   </div>
@@ -216,11 +225,10 @@ export default function HomePage() {
             <div className="lg:col-span-3">
               <RevealOnScroll delay={200}>
                 <div className="relative group overflow-hidden rounded shadow-2xl border border-accent/30 bg-surface2 aspect-[3/4]">
-                  <Image
+                  <Img
                     src="/images/gallery/g6-san-seated.jpg"
                     alt="Chief Joe-Kyari Gadzama, SAN"
                     fill
-                    unoptimized
                     sizes="(max-width: 1024px) 100vw, 25vw"
                     className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
@@ -268,7 +276,7 @@ export default function HomePage() {
                       {area.text}
                     </p>
                   </div>
-                  <span className="text-accent hidden md:block" aria-hidden>
+                  <span className="text-accent-deep hidden md:block" aria-hidden>
                     →
                   </span>
                 </div>
@@ -293,7 +301,7 @@ export default function HomePage() {
                 <h2 className="text-nav-text text-4xl sm:text-5xl mb-6">
                   JICAM
                 </h2>
-                <p className="text-white/75 leading-relaxed max-w-2xl mb-8">
+                <p className="text-on-dark-muted leading-relaxed max-w-2xl mb-8">
                   The Janada International Centre for Arbitration and Mediation,
                   established 2015, is a leading neutral venue for domestic and
                   international commercial disputes. Chief J-K Gadzama, SAN
@@ -320,11 +328,10 @@ export default function HomePage() {
             <div className="lg:col-span-5">
               <RevealOnScroll delay={150}>
                 <div className="relative rounded overflow-hidden shadow-2xl border border-accent/30 bg-surface2 aspect-[4/3] group">
-                  <Image
+                  <Img
                     src="/images/gallery/g9-desk.jpg"
                     alt="Chief Gadzama in chambers"
                     fill
-                    unoptimized
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
@@ -353,7 +360,7 @@ export default function HomePage() {
           <RevealOnScroll>
             <div className="max-w-3xl mx-auto text-center">
               <span
-                className="font-display text-accent text-7xl leading-none block mb-4"
+                className="font-display text-accent-deep text-7xl leading-none block mb-4"
                 aria-hidden
               >
                 &ldquo;
@@ -416,12 +423,11 @@ export default function HomePage() {
               <RevealOnScroll key={item.src} delay={idx * 90}>
                 <Link href="/gallery" className="block group">
                   <div className="relative aspect-[3/4] overflow-hidden rounded bg-surface2 border border-accent/20 shadow-md group-hover:border-accent/60 group-hover:shadow-xl transition-all duration-500">
-                    <Image
+                    <Img
                       src={item.src}
                       alt={item.title}
                       fill
-                      unoptimized
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/20 to-transparent" />

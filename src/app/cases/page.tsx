@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Img from "@/components/Img";
 import PageHeader from "@/components/PageHeader";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import CasesList from "@/components/CasesList";
@@ -26,11 +26,10 @@ export default function CasesPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-3">
                 <div className="relative w-full aspect-[3/4] overflow-hidden shadow-lg border border-accent/20">
-                  <Image
+                  <Img
                     src="/images/chief-about.jpg"
                     alt="Chief Joe-Kyari Gadzama, SAN"
                     fill
-                    unoptimized
                     sizes="(max-width: 768px) 80vw, (max-width: 1024px) 40vw, 300px"
                     className="object-cover object-top"
                   />
@@ -48,7 +47,7 @@ export default function CasesPage() {
                   ].map((s) => (
                     <div key={s.label} className="text-center lg:text-left">
                       <p
-                        className="font-display font-bold text-navy leading-none mb-2"
+                        className="font-display font-bold text-text leading-none mb-2"
                         style={{ fontSize: "clamp(44px, 6vw, 72px)" }}
                       >
                         {s.num}
@@ -102,7 +101,7 @@ export default function CasesPage() {
                   Called when the{" "}
                   <span className="display-italic text-accent">stakes are highest</span>
                 </h2>
-                <p className="text-white/70 leading-relaxed">
+                <p className="text-on-dark-muted leading-relaxed">
                   Whether defending a governor's tenure, representing a sovereign
                   national body on an election petition, or providing expert opinion
                   to a French tribunal, Chief Gadzama has been the lawyer his
@@ -110,11 +109,10 @@ export default function CasesPage() {
                 </p>
               </div>
               <div className="relative w-full aspect-[4/3] overflow-hidden shadow-xl border border-accent/20">
-                <Image
+                <Img
                   src="/images/gallery/g4-casual.jpg"
                   alt="Chief Gadzama"
                   fill
-                  unoptimized
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-top"
                 />

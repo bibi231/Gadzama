@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import Img from "@/components/Img";
 import PageHeader from "@/components/PageHeader";
 import CVList from "@/components/CVList";
 import { generalCV } from "@/content/cv";
@@ -45,11 +45,10 @@ export default function GeneralCVPage() {
         <div className="section-container max-w-4xl">
           <div className="mb-12 p-6 sm:p-8 bg-surface border border-accent/25 rounded shadow-lg flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
             <div className="relative w-28 h-36 sm:w-32 sm:h-40 shrink-0 rounded overflow-hidden border border-accent/40 shadow-md">
-              <Image
+              <Img
                 src="/images/gallery/g10-suit.jpg"
                 alt="Chief Joe-Kyari Gadzama, OFR, SAN"
                 fill
-                unoptimized
                 sizes="150px"
                 className="object-cover object-top"
               />

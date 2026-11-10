@@ -20,7 +20,7 @@ function LinkedText({
     >
       {text}
       <span
-        className="text-accent opacity-0 group-hover/link:opacity-100 transition-opacity text-xs"
+        className="text-accent-deep opacity-0 group-hover/link:opacity-100 transition-opacity text-xs"
         aria-hidden
       >
         ↗

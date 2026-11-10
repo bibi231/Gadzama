@@ -14,7 +14,7 @@ export default function PageHeader({ eyebrow, title, subtitle, children }: PageH
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-4 text-white/70 text-base md:text-lg max-w-2xl animate-fadeIn [animation-delay:240ms]">
+          <p className="mt-4 text-on-dark-muted text-base md:text-lg max-w-2xl animate-fadeIn [animation-delay:240ms]">
             {subtitle}
           </p>
         )}

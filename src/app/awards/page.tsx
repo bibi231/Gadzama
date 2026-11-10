@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Img from "@/components/Img";
 import PageHeader from "@/components/PageHeader";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { awards, awardsIntro } from "@/content/awards";
@@ -34,7 +34,7 @@ export default function AwardsPage() {
                     · International Acclaim
                   </p>
                   <p className="text-text-muted leading-relaxed max-w-md">
-                    Chiefs Gadzama's record of service to law, to clients, and to
+                    Chief Gadzama's record of service to law, to clients, and to
                     the nation has been recognised at every level, from the
                     Presidency of the Federal Republic to ancient royal stools, from
                     the Chambers directories of London to the halls of pan-African
@@ -43,11 +43,10 @@ export default function AwardsPage() {
                 </div>
               </div>
               <div className="zoom-img relative h-64 lg:h-auto lg:min-h-[400px]">
-                <Image
+                <Img
                   src="/images/gallery/g2-robe.jpg"
                   alt="Chief Joe-Kyari Gadzama, OFR, SAN in silk robes and wig"
                   fill
-                  unoptimized
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-top"
                 />
@@ -113,7 +112,7 @@ export default function AwardsPage() {
                 <h2 className="text-3xl sm:text-4xl text-nav-text mb-6">
                   Chancellor of <span className="display-italic text-accent">Newgate University</span>
                 </h2>
-                <p className="text-white/75 leading-relaxed max-w-xl mb-6">
+                <p className="text-on-dark-muted leading-relaxed max-w-xl mb-6">
                   In 2025, Chief Joe-Kyari Gadzama, OFR, SAN was invested as Chancellor of Newgate University, Minna. A crowning academic appointment honoring decades of mentorship, institutional leadership, and philanthropic dedication to tertiary education in Nigeria.
                 </p>
                 <div className="flex items-center gap-4">
@@ -124,11 +123,10 @@ export default function AwardsPage() {
               </div>
               <div className="lg:col-span-5">
                 <div className="relative aspect-[4/3] rounded overflow-hidden shadow-2xl border border-accent/30 bg-surface2 group">
-                  <Image
+                  <Img
                     src="/images/gallery/g12-chancellor.jpg"
                     alt="Chief Gadzama as Chancellor, Newgate University"
                     fill
-                    unoptimized
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />

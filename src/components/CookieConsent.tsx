@@ -22,6 +22,7 @@ export default function CookieConsent() {
       /* ignore */
     }
     setVisible(false);
+    window.dispatchEvent(new Event("gadzama:consent-decided"));
   };
 
   if (!visible) return null;
@@ -48,7 +49,7 @@ export default function CookieConsent() {
               <h3 className="font-display text-lg text-white mb-1">
                 Your privacy
               </h3>
-              <p className="text-white/60 text-sm leading-relaxed">
+              <p className="text-on-dark-muted text-sm leading-relaxed">
                 We use cookies to keep this site working and to understand how it
                 is used. You choose what to allow.
               </p>
@@ -65,7 +66,7 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={() => decide("accepted")}
-              className="flex-1 px-4 py-2.5 text-[11px] font-semibold tracking-[0.14em] uppercase rounded-md bg-accent text-navy hover:bg-accent-deep transition-colors"
+              className="flex-1 px-4 py-2.5 text-[11px] font-semibold tracking-[0.14em] uppercase rounded-md bg-accent text-navy hover:brightness-110 transition"
             >
               Accept all
             </button>

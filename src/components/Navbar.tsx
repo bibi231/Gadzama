@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navigation } from "@/content/site";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -49,7 +50,7 @@ export default function Navbar() {
       style={{ height: scrolled ? 72 : 80 }}
     >
       <div className="section-container h-full flex items-center justify-between">
-                <Link href="/" className="flex items-center gap-3 group" id="logo-link">
+                <Link href="/" className="flex items-center gap-3 group whitespace-nowrap shrink-0" id="logo-link">
           <span className="block w-[3px] h-9 bg-accent transition-all duration-300 group-hover:h-10" />
           <span
             className="leading-none text-nav-text"
@@ -62,7 +63,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-                <div className="hidden lg:flex items-center gap-1">
+                <div className="hidden xl:flex items-center gap-1">
           {navigation.map((item) =>
             item.children ? (
               <div
@@ -70,11 +71,15 @@ export default function Navbar() {
                 className="relative"
                 onMouseEnter={() => handleDropdownEnter(item.label)}
                 onMouseLeave={handleDropdownLeave}
+                onFocus={() => handleDropdownEnter(item.label)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) handleDropdownLeave();
+                }}
               >
                 <Link
                   href={item.href}
                   id={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-                  className={`nav-link px-4 py-2 text-[15px] transition-colors duration-200 ${
+                  className={`nav-link whitespace-nowrap px-3 2xl:px-4 py-2 text-[15px] transition-colors duration-200 ${
                     isActive(item.href)
                       ? "text-accent active"
                       : "text-nav-text hover:text-accent"
@@ -87,7 +92,7 @@ export default function Navbar() {
                   </svg>
                 </Link>
                                 <div
-                  className={`absolute top-full left-0 mt-1 bg-surface2 border border-hairline rounded shadow-xl min-w-[220px] transition-all duration-200 ${
+                  className={`on-surface absolute top-full left-0 mt-1 bg-surface2 border border-hairline rounded shadow-xl min-w-[220px] transition-all duration-200 ${
                     openDropdown === item.label
                       ? "opacity-100 translate-y-0 pointer-events-auto"
                       : "opacity-0 -translate-y-2 pointer-events-none"
@@ -100,8 +105,8 @@ export default function Navbar() {
                       id={`nav-${child.label.toLowerCase().replace(/[\s&]+/g, '-')}`}
                       className={`block px-5 py-3 text-sm transition-colors duration-150 ${
                         isActive(child.href)
-                          ? "text-accent bg-accent-glow"
-                          : "text-text hover:text-accent hover:bg-accent-glow"
+                          ? "text-accent-deep bg-accent-glow"
+                          : "text-text hover:text-accent-deep hover:bg-accent-glow"
                       }`}
                     >
                       {child.label}
@@ -114,7 +119,7 @@ export default function Navbar() {
                 key={item.label}
                 href={item.href}
                 id={`nav-${item.label.toLowerCase()}`}
-                className="ml-5 px-6 py-2 border border-accent text-accent text-[15px] hover:bg-accent hover:text-navy transition-all duration-300"
+                className="ml-3 xl:ml-5 px-5 xl:px-6 py-2 border border-accent text-accent text-[15px] hover:bg-accent hover:text-navy transition-all duration-300"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 {item.label}
@@ -124,7 +129,7 @@ export default function Navbar() {
                 key={item.label}
                 href={item.href}
                 id={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
-                className={`nav-link px-4 py-2 text-[15px] transition-colors duration-200 ${
+                className={`nav-link whitespace-nowrap px-3 2xl:px-4 py-2 text-[15px] transition-colors duration-200 ${
                   isActive(item.href)
                     ? "text-accent active"
                     : "text-nav-text hover:text-accent"
@@ -135,14 +140,18 @@ export default function Navbar() {
               </Link>
             )
           )}
+          <ThemeToggle className="ml-3 xl:ml-4 shrink-0" />
         </div>
 
-                <button
+        <div className="xl:hidden flex items-center gap-2">
+        <ThemeToggle />
+        <button
           id="mobile-menu-toggle"
-          className="lg:hidden text-nav-text p-2"
+          className="text-nav-text p-2"
           onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             {mobileOpen ? (
@@ -152,11 +161,13 @@ export default function Navbar() {
             )}
           </svg>
         </button>
+        </div>
       </div>
 
-            <div
-        className={`lg:hidden overflow-hidden transition-all duration-300 bg-nav-bg border-t border-hairline ${
-          mobileOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+      <div
+        id="mobile-menu"
+        className={`xl:hidden overflow-y-auto transition-all duration-300 bg-nav-bg border-t border-navy-line ${
+          mobileOpen ? "max-h-[calc(100vh-72px)] opacity-100" : "max-h-0 opacity-0 invisible"
         }`}
       >
         <div className="section-container py-4 flex flex-col gap-1">
@@ -164,6 +175,8 @@ export default function Navbar() {
             item.children ? (
               <div key={item.label}>
                 <button
+                  type="button"
+                  aria-expanded={openDropdown === item.label}
                   className={`w-full text-left px-4 py-3 text-sm font-medium tracking-wider uppercase transition-colors ${
                     isActive(item.href) ? "text-accent" : "text-nav-text"
                   }`}
@@ -190,7 +203,7 @@ export default function Navbar() {
                         key={child.href}
                         href={child.href}
                         className={`block py-2 text-sm ${
-                          isActive(child.href) ? "text-accent" : "text-text-muted hover:text-accent"
+                          isActive(child.href) ? "text-accent" : "text-on-dark-muted hover:text-accent"
                         }`}
                       >
                         {child.label}

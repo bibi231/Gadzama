@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
+import Img, { getImage, imageUrl, srcSetFor } from "@/components/Img";
 import RevealOnScroll from "@/components/RevealOnScroll";
 
 type Photo = {
@@ -136,12 +136,15 @@ export default function GalleryClient() {
               aria-label={`Enlarge photo: ${p.alt}`}
               className="relative w-full h-full min-h-[280px] flex-1 overflow-hidden group block cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded border border-accent/20 bg-surface2 shadow-md"
             >
-              <Image
+              <Img
                 src={p.src}
                 alt={p.alt}
                 fill
-                unoptimized
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                sizes={
+                  p.span.includes("col-span-2")
+                    ? "(max-width: 640px) 100vw, (max-width: 1240px) 50vw, 560px"
+                    : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 280px"
+                }
                 className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-navy/0 group-hover:bg-navy/30 transition-colors duration-500" />
@@ -208,16 +211,23 @@ export default function GalleryClient() {
             className="max-w-4xl w-full flex flex-col items-center"
             onClick={(e) => e.stopPropagation()}
           >
-                        <img
-              src={current.src}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              key={current.src}
+              src={imageUrl(current.src, 1600)}
+              srcSet={srcSetFor(current.src)}
+              sizes="(max-width: 896px) 100vw, 896px"
+              width={getImage(current.src).width}
+              height={getImage(current.src).height}
               alt={current.alt}
-              className="max-h-[76vh] w-auto max-w-full object-contain rounded-sm shadow-2xl ring-1 ring-white/10"
+              decoding="async"
+              className="max-h-[76vh] w-auto h-auto max-w-full object-contain rounded-sm shadow-2xl ring-1 ring-white/10"
             />
             <figcaption className="mt-5 text-center">
               <p className="text-white text-sm sm:text-base font-display">
                 {current.caption}
               </p>
-              <p className="text-white/40 text-xs mt-1">
+              <p className="text-on-dark-subtle text-xs mt-1">
                 {open! + 1} / {photos.length}
               </p>
             </figcaption>

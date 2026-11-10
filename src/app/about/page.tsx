@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Img from "@/components/Img";
 import PageHeader from "@/components/PageHeader";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { aboutContent } from "@/content/about";
@@ -33,11 +33,10 @@ export default function AboutPage() {
               <RevealOnScroll>
                 <div className="relative">
                   <div className="relative w-full aspect-[3/4] rounded overflow-hidden bg-surface2 shadow-xl border border-accent/20">
-                    <Image
+                    <Img
                       src="/images/chief-about.jpg"
                       alt="Chief Joe-Kyari Gadzama, OFR, SAN"
                       fill
-                      unoptimized
                       sizes="(max-width: 1024px) 100vw, 40vw"
                       className="object-cover object-top"
                     />
@@ -81,7 +80,7 @@ export default function AboutPage() {
                   <p className="font-display text-accent text-sm font-bold uppercase tracking-[0.15em] mb-2">
                     {b.label}
                   </p>
-                  <p className="text-white/60 text-xs leading-relaxed">{b.sub}</p>
+                  <p className="text-on-dark-subtle text-xs leading-relaxed">{b.sub}</p>
                 </div>
               ))}
             </div>
@@ -95,11 +94,10 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-5 order-2 lg:order-1">
                 <div className="relative w-full aspect-[4/5] overflow-hidden shadow-xl border border-accent/20">
-                  <Image
+                  <Img
                     src="/images/gallery/g11-san-studio.jpg"
                     alt="Chief Joe-Kyari Gadzama, SAN in ceremonial legal robes"
                     fill
-                    unoptimized
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover object-top"
                   />
@@ -185,7 +183,7 @@ export default function AboutPage() {
                       className="group flex items-center justify-between py-3 text-text text-sm leading-relaxed hover:text-accent-deep transition-colors"
                     >
                       <span>{a.name}</span>
-                      <span className="text-accent opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all">
+                      <span className="text-accent-deep opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all">
                         ↗
                       </span>
                     </a>
@@ -206,7 +204,7 @@ export default function AboutPage() {
                       className="group flex items-center justify-between py-3 text-text text-sm leading-relaxed hover:text-accent-deep transition-colors"
                     >
                       <span>{m.name}</span>
-                      <span className="text-accent opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all">
+                      <span className="text-accent-deep opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all">
                         ↗
                       </span>
                     </a>
@@ -223,11 +221,10 @@ export default function AboutPage() {
           <RevealOnScroll>
             <div className="grid grid-cols-1 lg:grid-cols-2">
               <div className="relative h-64 lg:h-auto lg:min-h-[380px] order-2 lg:order-1">
-                <Image
+                <Img
                   src="/images/gallery/g13-academic.jpg"
                   alt="Chief Gadzama in academic robes with scholars"
                   fill
-                  unoptimized
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-top"
                 />
