@@ -67,7 +67,7 @@ export const arbitrationCV: CVSection[] = [
         title: "Chair, Board of Trustees",
         institution: "Janada Int'l Centre for Arbitration & Mediation (JICAM)",
         year: "Present",
-        url: "https://www.j-kgadzamallp.com/",
+        url: "https://jicam.org",
       },
       {
         title: "Panel of Neutrals",

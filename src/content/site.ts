@@ -107,7 +107,7 @@ export const vitalLinks = [
     name: "JICAM",
     description:
       "Janada International Centre for Arbitration and Mediation, a leading neutral venue for domestic and international commercial disputes.",
-    url: "#", // URL TBC
+    url: "https://jicam.org",
     icon: "scale",
   },
   {

@@ -96,6 +96,7 @@ export default function RootLayout({
       {
         "@type": "Organization",
         name: "Janada International Centre for Arbitration and Mediation (JICAM)",
+        url: "https://jicam.org",
       },
       {
         "@type": "EducationalOrganization",

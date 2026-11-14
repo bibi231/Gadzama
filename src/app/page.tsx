@@ -312,7 +312,7 @@ export default function HomePage() {
                 </p>
                 <div className="flex flex-wrap items-center gap-4">
                   <a
-                    href="https://www.j-kgadzamallp.com"
+                    href="https://jicam.org"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="arrow-link"

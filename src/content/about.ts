@@ -91,7 +91,7 @@ export const aboutContent = {
   adrMemberships: [
     {
       name: "Founder & Chair, Board of Trustees, JICAM, Abuja",
-      url: "https://www.j-kgadzamallp.com/",
+      url: "https://jicam.org",
     },
     {
       name: "Immediate Past Chairman, CIArb Abuja Chapter",
