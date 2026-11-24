@@ -7,6 +7,7 @@ import { caseIntro, internationalRecognition } from "@/content/cases";
 
 export const metadata: Metadata = {
   title: "Notable Cases & Appointments",
+  alternates: { canonical: "/cases/" },
   description:
     "A distinguished record of landmark legal engagements of Chief Joe-Kyari Gadzama, OFR, SAN, spanning electoral, constitutional, corporate, banking and international matters.",
 };

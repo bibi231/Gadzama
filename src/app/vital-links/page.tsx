@@ -5,6 +5,7 @@ import { vitalLinks } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Vital Links",
+  alternates: { canonical: "/vital-links/" },
   description:
     "Key links related to Chief Joe-Kyari Gadzama, SAN, J-K Gadzama LLP, JICAM, and Newgate University.",
 };

@@ -6,6 +6,7 @@ import { aboutContent } from "@/content/about";
 
 export const metadata: Metadata = {
   title: "About",
+  alternates: { canonical: "/about/" },
   description:
     "Learn about Chief Joe-Kyari Gadzama, OFR, SAN, his distinguished career, national honours, professional associations and ADR memberships.",
 };

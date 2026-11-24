@@ -6,6 +6,7 @@ import { awards, awardsIntro } from "@/content/awards";
 
 export const metadata: Metadata = {
   title: "Honours, Awards & Titles",
+  alternates: { canonical: "/awards/" },
   description:
     "National honours, traditional titles and international professional recognition conferred on Chief Joe-Kyari Gadzama, OFR, MFR, SAN.",
 };

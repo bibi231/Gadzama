@@ -7,6 +7,7 @@ import { generalCV } from "@/content/cv";
 
 export const metadata: Metadata = {
   title: "General CV",
+  alternates: { canonical: "/cv/general/" },
   description:
     "General curriculum vitae of Chief Joe-Kyari Gadzama, OFR, SAN, education, career, national honours, practice areas, and professional associations.",
 };

@@ -7,6 +7,7 @@ import { arbitrationCV } from "@/content/cv";
 
 export const metadata: Metadata = {
   title: "Arbitration & ADR CV",
+  alternates: { canonical: "/cv/arbitration-adr/" },
   description:
     "Arbitration and Alternative Dispute Resolution curriculum vitae of Chief Joe-Kyari Gadzama, OFR, SAN, education, appointments, and recognition.",
 };

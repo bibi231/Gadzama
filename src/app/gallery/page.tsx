@@ -4,6 +4,7 @@ import GalleryClient from "@/components/GalleryClient";
 
 export const metadata: Metadata = {
   title: "Gallery",
+  alternates: { canonical: "/gallery/" },
   description:
     "A photographic gallery of Chief Joe-Kyari Gadzama, OFR, SAN, Senior Advocate of Nigeria and Chartered Arbitrator.",
 };

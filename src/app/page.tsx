@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import Img from "@/components/Img";
 import { galleryPhotoCount } from "@/content/gallery";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const HERO_BG = "/images/hero-bokeh.jpg";
 const HERO_DESKTOP = "/images/chief-hero-cut.png";

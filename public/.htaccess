@@ -23,6 +23,12 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Consolidate the apex and www hosts, retaining paths and queries. Keep
+  # certificate challenges on the requested host for HTTP-01 renewal.
+  RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/ [NC]
+  RewriteCond %{HTTP_HOST} ^gadzama\.com$ [NC]
+  RewriteRule ^(.*)$ https://www.gadzama.com/$1 [R=301,L,NE]
+
   # Block dot-directories anywhere in the path (/.git/, /.svn/ ...),
   # but keep /.well-known/ open for Let's Encrypt and security.txt.
   RewriteCond %{REQUEST_URI} !^/\.well-known/

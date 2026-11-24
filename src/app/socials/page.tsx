@@ -7,6 +7,7 @@ import { socials } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Socials",
+  alternates: { canonical: "/socials/" },
   description:
     "Follow Chief Joe-Kyari Gadzama, OFR, SAN on X (Twitter), Facebook, Instagram and LinkedIn. Latest posts and updates.",
 };
